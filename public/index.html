@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinese Image Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Chinese Image Translator</h1>
+      <p class="subtitle">Upload an image to read Chinese text and translate to English</p>
+    </header>
+
+    <!-- Step 1: Upload -->
+    <section id="upload-section" class="section">
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-zone-content">
+          <div class="upload-icon">📷</div>
+          <p class="drop-text">TAP HERE TO UPLOAD IMAGE</p>
+          <p class="drop-hint">JPG, PNG, or screenshot — max 10MB</p>
+        </div>
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      </div>
+
+      <!-- Batch upload option -->
+      <div class="batch-option">
+        <button id="batch-btn" class="link-btn">Upload Multiple Images</button>
+        <input type="file" id="batch-input" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+      </div>
+    </section>
+
+    <!-- Step 2: Processing -->
+    <section id="processing-section" class="section" style="display:none;">
+      <div class="processing-card">
+        <div class="spinner"></div>
+        <p class="processing-text">Reading image...</p>
+        <p class="processing-hint">This usually takes 5-10 seconds</p>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p id="progress-label" class="progress-label">Preparing...</p>
+      </div>
+    </section>
+
+    <!-- Step 3: Results -->
+    <section id="result-section" class="section" style="display:none;">
+      <!-- Summary Card -->
+      <div id="summary-card" class="result-card summary-card">
+        <div class="card-header">
+          <span id="doc-type-badge" class="badge">ORDER</span>
+          <span id="confidence-badge" class="badge confidence">HIGH ACCURACY</span>
+        </div>
+        <p id="summary-text" class="summary-text"></p>
+      </div>
+
+      <!-- Amount Card (most important for accounting) -->
+      <div id="amount-card" class="result-card amount-card" style="display:none;">
+        <h2 class="card-title">💰 AMOUNTS</h2>
+        <div id="amounts-grid" class="amounts-grid"></div>
+      </div>
+
+      <!-- Transaction Type Card -->
+      <div id="transaction-card" class="result-card transaction-card" style="display:none;">
+        <div id="transaction-type" class="transaction-type"></div>
+      </div>
+
+      <!-- Reference Numbers Card -->
+      <div id="numbers-card" class="result-card" style="display:none;">
+        <h2 class="card-title">📋 REFERENCE NUMBERS</h2>
+        <div id="numbers-grid" class="numbers-grid"></div>
+      </div>
+
+      <!-- Items Card -->
+      <div id="items-card" class="result-card" style="display:none;">
+        <h2 class="card-title">📦 ITEMS</h2>
+        <div id="items-list" class="items-list"></div>
+      </div>
+
+      <!-- Dates Card -->
+      <div id="dates-card" class="result-card" style="display:none;">
+        <h2 class="card-title">📅 DATES</h2>
+        <div id="dates-grid" class="dates-grid"></div>
+      </div>
+
+      <!-- Status & Parties Card -->
+      <div id="details-card" class="result-card" style="display:none;">
+        <h2 class="card-title">📝 DETAILS</h2>
+        <div id="details-grid" class="details-grid"></div>
+      </div>
+
+      <!-- Full Translation Card -->
+      <div id="translation-card" class="result-card" style="display:none;">
+        <h2 class="card-title">📄 FULL TRANSLATION</h2>
+        <div id="full-translation" class="full-translation"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button id="copy-btn" class="btn btn-secondary">📋 Copy All</button>
+        <button id="csv-btn" class="btn btn-secondary">📥 Download CSV</button>
+        <button id="new-btn" class="btn btn-primary">🔄 Translate Another Image</button>
+      </div>
+    </section>
+
+    <!-- Batch Results -->
+    <section id="batch-results-section" class="section" style="display:none;">
+      <div class="batch-summary">
+        <h2>Batch Results</h2>
+        <p id="batch-summary-text"></p>
+      </div>
+      <div id="batch-results-list" class="batch-results-list"></div>
+      <div class="action-buttons">
+        <button id="batch-csv-btn" class="btn btn-secondary">📥 Download All as CSV</button>
+        <button id="batch-new-btn" class="btn btn-primary">🔄 Translate More Images</button>
+      </div>
+    </section>
+
+    <!-- Error Display -->
+    <section id="error-section" class="section" style="display:none;">
+      <div class="error-card">
+        <div class="error-icon">⚠️</div>
+        <p id="error-text" class="error-text"></p>
+        <p id="error-hint" class="error-hint"></p>
+        <button id="retry-btn" class="btn btn-primary">Try Again</button>
+      </div>
+    </section>
+
+    <!-- API Status -->
+    <footer class="footer">
+      <div id="api-status" class="api-status">
+        <span class="status-dot"></span>
+        <span id="status-text">Checking connection...</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
